@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tajasi — Tanya Jawab & Aspirasi</title>
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#e2e8f0}
+    header{padding:20px;background:#1e293b;display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0;font-size:26px}
+    .container{max-width:900px;margin:30px auto;padding:20px}
+    .box{background:#1e293b;padding:20px;border-radius:10px;margin-bottom:20px}
+    label{font-weight:bold}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:0;margin-top:6px;background:#0f172a;color:#e2e8f0}
+    button{margin-top:10px;padding:10px 20px;border-radius:8px;border:0;background:#38bdf8;color:#000;font-weight:bold;cursor:pointer}
+    .aspirasi-list{margin-top:20px}
+    .item{background:#0f172a;padding:15px;border-radius:8px;margin-bottom:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tajasi</h1>
+    <div>Tanya Jawab • Aspirasi</div>
+  </header>
+
+  <div class="container">
+    <div class="box">
+      <h2>Kirim Aspirasi</h2>
+      <form onsubmit="event.preventDefault(); tambahAspirasi();">
+        <label>Nama</label>
+        <input type="text" id="nama" required>
+        <label>Aspirasi / Keluhan</label>
+        <textarea id="isi" rows="4" required></textarea>
+        <button>Kirim</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h2>Daftar Aspirasi</h2>
+      <div id="list" class="aspirasi-list"></div>
+    </div>
+
+    <div class="box">
+      <h2>Sesi Tanya Jawab</h2>
+      <form onsubmit="event.preventDefault(); tambahTanya();">
+        <label>Pertanyaan</label>
+        <textarea id="tanya" rows="3" required></textarea>
+        <button>Kirim Pertanyaan</button>
+      </form>
+      <div id="qna" class="aspirasi-list"></div>
+    </div>
+  </div>
+
+  <script>
+    function tambahAspirasi(){
+      const nama = document.getElementById('nama').value;
+      const isi = document.getElementById('isi').value;
+      const list = document.getElementById('list');
+
+      const el = document.createElement('div');
+      el.className = 'item';
+      el.innerHTML = `<strong>${nama}</strong><br>${isi}`;
+      list.prepend(el);
+
+      document.getElementById('nama').value = '';
+      document.getElementById('isi').value = '';
+    }
+
+    function tambahTanya(){
+      const tanya = document.getElementById('tanya').value;
+      const qna = document.getElementById('qna');
+
+      const el = document.createElement('div');
+      el.className = 'item';
+      el.innerHTML = `<strong>Pertanyaan:</strong><br>${tanya}<br><em>Menunggu jawaban...</em>`;
+      qna.prepend(el);
+
+      document.getElementById('tanya').value = '';
+    }
+  </script>
+  <div class="container">
+    <div class="box">
+      <h2>Chatbot Tajasi</h2>
+      <div id="chatbox" class="aspirasi-list" style="height:200px; overflow-y:auto;"></div>
+      <form onsubmit="event.preventDefault(); kirimChat();">
+        <input type="text" id="chatInput" placeholder="Tulis pesan..." required>
+        <button>Kirim</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function kirimChat(){
+      const input = document.getElementById('chatInput');
+      const chatbox = document.getElementById('chatbox');
+      const pesan = input.value;
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'item';
+      userMsg.innerHTML = `<strong>Anda:</strong> ${pesan}`;
+      chatbox.appendChild(userMsg);
+
+      setTimeout(()=>{
+        const botMsg = document.createElement('div');
+        botMsg.className = 'item';
+
+        let jawaban = "Maaf, saya belum mengerti. Coba gunakan kata kunci seperti: apa itu tajasi, aspirasi, tanya jawab, kirim, bantuan.";
+
+        const t = pesan.toLowerCase();
+
+        // FAQ sederhana berbasis kata kunci
+        if(t.includes('apa itu tajasi')) jawaban = "TAJASI adalah platform untuk Tanya Jawab dan menyampaikan Aspirasi.";
+        if(t.includes('tajasi')) jawaban = "TAJASI menyediakan layanan tanya jawab dan pengiriman aspirasi.";
+        if(t.includes('aspirasi')) jawaban = "Aspirasi dapat dikirim melalui form 'Kirim Aspirasi' di bagian atas.";
+        if(t.includes('kirim')) jawaban = "Untuk mengirim aspirasi, isi nama dan pesan lalu klik Kirim.";
+        if(t.includes('tanya jawab')) jawaban = "Di bagian Tanya Jawab, Anda bisa mengirim pertanyaan dan sistem menampilkannya.";
+        if(t.includes('bantu')) jawaban = "Tentu! Anda bisa tanya tentang TAJASI, aspirasi, atau cara penggunaan.";
+        if(t.includes('halo') || t.includes('hai')) jawaban = "Halo! Ada yang bisa saya bantu mengenai TAJASI?";
+        if(t.includes('terima kasih')) jawaban = "Sama-sama! Senang bisa membantu Anda.";
+
+        botMsg.innerHTML = `<strong>Bot:</strong> ${jawaban}` = `<strong>Bot:</strong> ${jawaban}`;
+        chatbox.appendChild(botMsg);
+        chatbox.scrollTop = chatbox.scrollHeight;
+      }, 500);
+
+      input.value = '';
+    }
+  </script>
+
+</body>
+</html>
